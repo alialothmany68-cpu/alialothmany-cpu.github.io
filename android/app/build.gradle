@@ -1,0 +1,13 @@
+plugins { id "com.android.application" }
+
+android { namespace "com.warehouse.manager"; compileSdk 35
+    defaultConfig { applicationId "com.warehouse.manager"; minSdk 23; targetSdk 35; versionCode 1; versionName "1.0" }
+}
+
+def webSource = file("../../indx.html")
+tasks.register("copyWebAssets", Copy) {
+    from webSource
+    into "$projectDir/src/main/assets"
+    rename { "indx.html" }
+}
+preBuild.dependsOn("copyWebAssets")
